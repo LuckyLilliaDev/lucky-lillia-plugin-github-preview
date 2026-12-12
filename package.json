@@ -1,0 +1,80 @@
+{
+  "name": "@luckylillia-dev/plugin-github-preview",
+  "version": "1.0.0",
+  "description": "Preview GitHub repositories, issues, PRs, releases, commits, files, and user profiles as card images",
+  "author": "LuckyLilliaDev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuckyLilliaDev/lucky-lillia-plugin-github-preview.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets",
+    "lib",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "keywords": [
+    "luckylillia-plugin",
+    "github",
+    "preview"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "dev": "tsc -p . --watch",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@luckylillia-dev/plugin-puppeteer": "^1.0.0",
+    "@luckylillia-dev/plugin-sdk": "^1.0.1"
+  },
+  "devDependencies": {
+    "@luckylillia-dev/plugin-puppeteer": "file:../lucky-lillia-plugin-puppeteer",
+    "@luckylillia-dev/plugin-sdk": "npm:@luckylillia/plugin-sdk@^1.0.1",
+    "@types/node": "^24.12.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "llbot": {
+    "title": {
+      "zh": "GitHub 预览",
+      "en": "GitHub Preview"
+    },
+    "description": {
+      "zh": "自动识别 GitHub 仓库、Issue、PR、Release、Commit、代码文件与用户/组织主页链接，通过 API 绘制卡片截图回复。",
+      "en": "Automatically previews GitHub repository, issue, PR, release, commit, file, and user/organization links as rendered card images."
+    },
+    "category": "chat",
+    "icon": "assets/icon.svg",
+    "dependencies": {
+      "@luckylillia-dev/plugin-puppeteer": "^1.0.0"
+    },
+    "service": {
+      "required": [
+        "bots",
+        "commands",
+        "http",
+        "puppeteer"
+      ]
+    }
+  }
+}
