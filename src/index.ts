@@ -5,6 +5,7 @@ import { matchRepoFilter, parseRepoFilter } from './filter.js'
 import { captureGithubTarget, detectGithubTargets, type GithubTarget } from './github.js'
 import { extractMessageText } from './message.js'
 import { sendPreviewShot } from './sender.js'
+import { registerGithubTools } from './tools.js'
 
 export { Config }
 export { DEFAULT_BLOCKED_REPOS, matchRepoFilter, parseRepoFilter } from './filter.js'
@@ -22,6 +23,9 @@ export function apply(ctx: Context, config: Config): void {
   const history = new Map<string, number>()
   const inFlight = new Set<string>()
   const tasks = new Set<Promise<void>>()
+
+  // AI tools for the Harness plugin, when it is installed
+  registerGithubTools(ctx, config, blockedRules, signal)
 
   ctx.effect(() => async () => {
     controller.abort()
